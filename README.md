@@ -1,0 +1,90 @@
+# LDG UT2004 Packages
+
+This repository contains sources for mods written for and used on LDG.
+
+### Nitro Vehicles
+
+This mod contains Nitro Vehicles used in Racing / Assault to swap regular vehicles with vehicles with updated physics, nitro boost, ability to shield / repair and adds variants of standard vehicles with different skins / weapons or a HellBender that can transform from driven vehicle to flying vehicle. You do need to configure the mutator in a `NitroVehicles.ini` to setup the replacement. Typical setup would be:
+
+```angular2html
+[NitroVehicles.NitroVehiclesMut]
+CustomVehicleProfileConfig=NitroVehicles_ext.NitroAtlas
+VehicleReplacementConfig=(OldClassName="Onslaught.ONSWheeledCraft",NewClassName="NitroVehicles.NitroWheeledVehicle")
+VehicleReplacementConfig=(OldClassName="Onslaught.ONSChopperCraft",NewClassName="NitroVehicles.NitroChopperVehicle")
+VehicleReplacementConfig=(OldClassName="Onslaught.ONSPRV",NewClassName="NitroVehicles.NitroPRV")
+VehicleReplacementConfig=(OldClassName="Onslaught.ONSRV",NewClassName="NitroVehicles.NitroRV")
+VehicleReplacementConfig=(OldClassName="ScorpionType2.ScorpionType2",NewClassName="NitroVehicles.NitroRVMinigun")
+VehicleReplacementConfig=(OldClassName="ScorpionType4.ScorpionT4Plasma",NewClassName="NitroVehicles.NitroRVPlasma")
+VehicleReplacementConfig=(OldClassName="OnslaughtBP.ONSArtillery",NewClassName="NitroVehicles.NitroSPMA")
+VehicleReplacementConfig=(OldClassName="OnslaughtFull.ONSGenericSD",NewClassName="NitroVehicles.NitroGenericSD")
+VehicleReplacementConfig=(OldClassName="Onslaught.ONSAttackCraft",NewClassName="NitroVehicles.NitroRaptor")
+MyLevelVehicleReplacementConfig=(OldClassName="myLevel.myScorpion",NewClassName="NitroVehicles.NitroRVGunless")
+MyLevelVehicleReplacementConfig=(OldClassName="myLevel.myScorpion3",NewClassName="NitroVehicles.NitroRVGunless")
+MyLevelVehicleReplacementConfig=(OldClassName="myLevel.myScorpion2",NewClassName="NitroVehicles.NitroRVMinigun")
+MyLevelVehicleReplacementConfig=(OldClassName="myLevel.MyONSRV2",NewClassName="NitroVehicles.NitroRVPlasma")
+MyLevelVehicleReplacementConfig=(OldClassName="myLevel.MyONSRV3",NewClassName="NitroVehicles.NitroRVShock")
+MyLevelVehicleReplacementConfig=(OldClassName="myLevel.ONSLVR",NewClassName="NitroVehicles.NitroLVR")
+```
+
+where:
+* `CustomVehicleProfileConfig` specifies if any vehicle has dedicated "user tuning" entry in the Nitro Vehicles tab
+* `VehicleReplacementConfig` specifies class replacements from old, default, vehicles to Nitro Vehicles
+* `MyLevelVehicleReplacementConfig` does the same but for vehicles embedded in the map itself.
+
+
+### LDG Vehicle Trials
+
+This package contains support for vehicle trials. You begin by placing LDGVehicleTrialsMutator to the map and under LDG in properties set trial mode:
+* LTM_None: no trials
+* LTM_ShieldOnlyGun: disables shield gun primary fire, unless you enter arena
+* LTM_TrialMode: full trial mode (players / vehicles have disabled collision), except in the arena
+
+You can specify an arena zone, where trial rules are disabled (i.e. normal combat allowed). Place `LDGArenaTeleporter` to teleport from trial part of the map to arena part of the map.
+If you specified ArenaMusic in `LDGVehicleTrialsMutator` it will play once player teleports to the arena. It is necessary that this arena is physically separate from the trial section of the map and you use `VehicleArenaZoneInfo` as a zone for the arena if you want to add regular vehicles.
+
+
+#### Configuration
+
+For full trial mode you need to specify what vehicles are allowed to be used in trials. Add the configuration to your UT2004.ini file:
+
+```
+[LDGVehicleTrials.LDGVehicleTrialsMutator]
+AllowedVehicles=NitroRVTrial
+; Can specify up to 50 classes
+;AllowedVehicles=... 
+;AllowedVehicles=... 
+```
+
+These vehicles must implement specific support to disable karma collision on the client side in net play. They must contain this code:
+
+```
+simulated function PostNetBeginPlay()
+{
+	local LDGVehicleTrialsMutator T;
+	
+	Super.PostNetBeginPlay();
+	
+	foreach DynamicActors(class'LDGVehicleTrialsMutator', T)
+	{
+		T.CheckVehicleCollision(self);
+		break;
+	}
+}
+```
+
+## Compilation
+
+To compile the mods, simply add all packages to EditPackages:
+
+```
+EditPackages=NitroVehicles_rc
+EditPackages=NitroVehicles
+EditPackages=NitroVehicles_ext
+EditPackages=LDGVehicleTrials
+EditPackages=NitroVehicles_trial_rc
+EditPackages=NitroVehicles_trial
+```
+
+Currently there's a need to use `Onslaught-dev.u` and `OnslaughtBP-dev.u` (only on 3374p9) packages during compilation time.
+
+Back up the original files, and put the dev packages into System directory and remove the `-dev` suffix (i.e. rename `Onslaught-dev.u` to `Onslaught.u` etc.) and compile using UCC. Once compiled, put back the original packages.
