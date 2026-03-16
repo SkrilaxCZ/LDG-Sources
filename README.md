@@ -72,6 +72,10 @@ simulated function PostNetBeginPlay()
 }
 ```
 
+### UT Comp
+
+This is a lightweight version of UTComp which only implements visual features and doesn't contain voting or new net code. The client side settings is shared with `utcomp17a.u` so improve portability. 
+
 ## Compilation
 
 To compile the mods, simply add all packages to EditPackages:
@@ -83,8 +87,9 @@ EditPackages=NitroVehicles_ext
 EditPackages=LDGVehicleTrials
 EditPackages=NitroVehicles_trial_rc
 EditPackages=NitroVehicles_trial
+EditPackages=utcompldg
 ```
 
-Currently there's a need to use `Onslaught-dev.u` and `OnslaughtBP-dev.u` (only on 3374p9) packages during compilation time.
+Curently there's a need to use `Onslaught-dev.u`, `OnslaughtBP-dev.u` (only on 3374p9), `utcompv17a-dev.u` packages during compilation time.
 
 Back up the original files, and put the dev packages into System directory and remove the `-dev` suffix (i.e. rename `Onslaught-dev.u` to `Onslaught.u` etc.) and compile using UCC. Once compiled, put back the original packages.
