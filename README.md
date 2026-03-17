@@ -90,6 +90,6 @@ EditPackages=NitroVehicles_trial
 EditPackages=utcompldg
 ```
 
-Curently there's a need to use `Onslaught-dev.u`, `OnslaughtBP-dev.u` (only on 3374p9), `utcompv17a-dev.u` packages during compilation time.
+Add `-bytehax` to UCC command line (otherwise you'll get an error about some members being private). Currently there's a need to use `OnslaughtBP-dev.u` (only on 3374p9), `utcompv17a-dev.u` packages during compilation time.
 
-Back up the original files, and put the dev packages into System directory and remove the `-dev` suffix (i.e. rename `Onslaught-dev.u` to `Onslaught.u` etc.) and compile using UCC. Once compiled, put back the original packages.
+Back up the original files, and put the dev packages into System directory and remove the `-dev` suffix (i.e. rename `utcompv17a-dev.u` to `utcompv17a.u` etc.) and compile using UCC. Once compiled, put back the original packages.
