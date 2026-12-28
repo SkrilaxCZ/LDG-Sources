@@ -92,4 +92,6 @@ EditPackages=utcompldg
 
 Add `-bytehax` to UCC command line (otherwise you'll get an error about some members being private). The mods are built against UT2004 version 3374.
 
+`NitroVehicles_ext` needs the Atlas vehicle and its content, included here in the game directory layout: `System/AtlasB1.u`, `Animations/ee_atlas_anm.ukx`, `StaticMeshes/ee_atlas_msh.usx`, `Sounds/ee_atlas_snd.uax` and `Textures/ee_atlas_gfx.utx`, `ee_atlas_plus.utx`, `ee_atlas_skn.utx`. Copy them into the matching game directories before compiling; servers and clients need them too.
+
 `utcompldg` needs `System/utcompv17a-dev.u` at compile time. Back up your `System/utcompv17a.u`, copy `System/utcompv17a-dev.u` into the game's System directory as `utcompv17a.u` and compile using UCC. Once compiled, put back the original package.
