@@ -90,6 +90,6 @@ EditPackages=NitroVehicles_trial
 EditPackages=utcompldg
 ```
 
-Add `-bytehax` to UCC command line (otherwise you'll get an error about some members being private). Currently there's a need to use `OnslaughtBP-dev.u` (only on 3374p9), `utcompv17a-dev.u` packages during compilation time.
+Add `-bytehax` to UCC command line (otherwise you'll get an error about some members being private). The mods are built against UT2004 version 3374.
 
-Back up the original files, and put the dev packages into System directory and remove the `-dev` suffix (i.e. rename `utcompv17a-dev.u` to `utcompv17a.u` etc.) and compile using UCC. Once compiled, put back the original packages.
+`utcompldg` needs `System/utcompv17a-dev.u` at compile time. Back up your `System/utcompv17a.u`, copy `System/utcompv17a-dev.u` into the game's System directory as `utcompv17a.u` and compile using UCC. Once compiled, put back the original package.

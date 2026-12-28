@@ -1,1 +1,5 @@
 .idea
+.claude/
+CLAUDE.md
+*.sh
+.DS_Store
